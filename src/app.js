@@ -363,17 +363,21 @@ export function startApp() {
   function drawWinterSnowflakes(targetContext, bounds) {
     targetContext.globalAlpha = 0.52;
     targetContext.fillStyle = "#f7fdff";
-    targetContext.font = '24px "Apple Symbols", "Segoe UI Symbol", sans-serif';
     targetContext.textAlign = "center";
     targetContext.textBaseline = "middle";
 
-    const spacingX = 76;
-    const spacingY = 72;
+    const spacingX = 58;
+    const spacingY = spacingX * (Math.sqrt(3) / 2);
+    const sizes = [20, 24, 18, 22];
     let row = 0;
-    for (let y = bounds.minY + 32; y <= bounds.maxY - 12; y += spacingY) {
+    for (let y = bounds.minY + 28; y <= bounds.maxY - 12; y += spacingY) {
       const offsetX = row % 2 === 0 ? 0 : spacingX / 2;
-      for (let x = bounds.minX + 36 + offsetX; x <= bounds.maxX - 12; x += spacingX) {
+      let column = 0;
+      for (let x = bounds.minX + spacingX / 2 + offsetX; x <= bounds.maxX - 12; x += spacingX) {
+        const size = sizes[(row + column * 3) % sizes.length];
+        targetContext.font = `${size}px "Apple Symbols", "Segoe UI Symbol", sans-serif`;
         targetContext.fillText("❄", x, y);
+        column += 1;
       }
       row += 1;
     }
@@ -652,18 +656,18 @@ export function startApp() {
   }
 
   function drawWinterLineLights(targetContext, points) {
-    const colors = ["#ff6878", "#69e7a7", "#ffe17a", "#76d8ff"];
+    const colors = ["#FF4057", "#31D37C", "#37A7FF", "#FFD84A"];
     const segments = points.slice(1).map((point, index) => [points[index], point]);
     if (points.length > 2 && !newLine) {
       segments.push([points[points.length - 1], points[0]]);
     }
 
-    const radius = Math.max(6, Math.min(8, lineThickness * 1.4));
+    const radius = 7;
     segments.forEach(([start, end], segmentIndex) => {
       const dx = end.x - start.x;
       const dy = end.y - start.y;
       const length = Math.hypot(dx, dy);
-      const bulbCount = Math.floor(length / 58);
+      const bulbCount = Math.floor(length / 36);
 
       for (let index = 1; index <= bulbCount; index += 1) {
         const progress = index / (bulbCount + 1);
@@ -673,32 +677,16 @@ export function startApp() {
 
         targetContext.save();
         targetContext.shadowColor = color;
-        targetContext.shadowBlur = radius * 1.8;
+        targetContext.shadowBlur = radius * 0.35;
         targetContext.shadowOffsetX = 0;
         targetContext.shadowOffsetY = 0;
-        const bulbGradient = targetContext.createRadialGradient(
-          x - radius * 0.34,
-          y - radius * 0.4,
-          radius * 0.05,
-          x,
-          y,
-          radius
-        );
-        bulbGradient.addColorStop(0, "#ffffff");
-        bulbGradient.addColorStop(0.26, color);
-        bulbGradient.addColorStop(1, "#31516c");
-        targetContext.fillStyle = bulbGradient;
-        targetContext.strokeStyle = "rgba(245, 252, 255, 0.92)";
-        targetContext.lineWidth = 1.5;
+        targetContext.fillStyle = color;
+        targetContext.strokeStyle = "#F8FDFF";
+        targetContext.lineWidth = 1.7;
         targetContext.beginPath();
         targetContext.arc(x, y, radius, 0, Math.PI * 2);
         targetContext.fill();
         targetContext.stroke();
-
-        targetContext.shadowColor = "transparent";
-        targetContext.shadowBlur = 0;
-        targetContext.fillStyle = "#eaf7ff";
-        targetContext.fillRect(x - radius * 0.3, y - radius * 1.14, radius * 0.6, radius * 0.32);
         targetContext.restore();
       }
     });
