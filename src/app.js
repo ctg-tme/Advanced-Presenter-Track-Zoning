@@ -651,6 +651,59 @@ export function startApp() {
     clearContextShadow(targetContext);
   }
 
+  function drawWinterLineLights(targetContext, points) {
+    const colors = ["#ff6878", "#69e7a7", "#ffe17a", "#76d8ff"];
+    const segments = points.slice(1).map((point, index) => [points[index], point]);
+    if (points.length > 2 && !newLine) {
+      segments.push([points[points.length - 1], points[0]]);
+    }
+
+    const radius = Math.max(6, Math.min(8, lineThickness * 1.4));
+    segments.forEach(([start, end], segmentIndex) => {
+      const dx = end.x - start.x;
+      const dy = end.y - start.y;
+      const length = Math.hypot(dx, dy);
+      const bulbCount = Math.floor(length / 58);
+
+      for (let index = 1; index <= bulbCount; index += 1) {
+        const progress = index / (bulbCount + 1);
+        const x = start.x + dx * progress;
+        const y = start.y + dy * progress;
+        const color = colors[(segmentIndex * 2 + index - 1) % colors.length];
+
+        targetContext.save();
+        targetContext.shadowColor = color;
+        targetContext.shadowBlur = radius * 1.8;
+        targetContext.shadowOffsetX = 0;
+        targetContext.shadowOffsetY = 0;
+        const bulbGradient = targetContext.createRadialGradient(
+          x - radius * 0.34,
+          y - radius * 0.4,
+          radius * 0.05,
+          x,
+          y,
+          radius
+        );
+        bulbGradient.addColorStop(0, "#ffffff");
+        bulbGradient.addColorStop(0.26, color);
+        bulbGradient.addColorStop(1, "#31516c");
+        targetContext.fillStyle = bulbGradient;
+        targetContext.strokeStyle = "rgba(245, 252, 255, 0.92)";
+        targetContext.lineWidth = 1.5;
+        targetContext.beginPath();
+        targetContext.arc(x, y, radius, 0, Math.PI * 2);
+        targetContext.fill();
+        targetContext.stroke();
+
+        targetContext.shadowColor = "transparent";
+        targetContext.shadowBlur = 0;
+        targetContext.fillStyle = "#eaf7ff";
+        targetContext.fillRect(x - radius * 0.3, y - radius * 1.14, radius * 0.6, radius * 0.32);
+        targetContext.restore();
+      }
+    });
+  }
+
   function drawZoneLinesOnContext(targetContext, points) {
     targetContext.strokeStyle = lineColor;
     targetContext.lineWidth = lineThickness * 1.5;
@@ -803,6 +856,9 @@ export function startApp() {
     drawGridOnContext(targetContext);
     drawZoneFillOnContext(targetContext, dots);
     drawZoneLinesOnContext(targetContext, dots);
+    if (currentZoneThemeName === "winterZone") {
+      drawWinterLineLights(targetContext, dots);
+    }
     drawDotsOnContext(targetContext, dots);
     drawCoordinateLabels(targetContext, dots);
   }
@@ -857,6 +913,10 @@ export function startApp() {
         ctx.globalAlpha = 1;
       }
     });
+
+    if (currentZoneThemeName === "winterZone") {
+      drawWinterLineLights(ctx, dots);
+    }
 
     drawDotsOnContext(ctx, dots, { hoverStart });
 
