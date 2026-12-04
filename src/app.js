@@ -662,7 +662,7 @@ export function startApp() {
       segments.push([points[points.length - 1], points[0]]);
     }
 
-    const radius = 7;
+    const radius = 4.8;
     segments.forEach(([start, end], segmentIndex) => {
       const dx = end.x - start.x;
       const dy = end.y - start.y;
@@ -677,12 +677,12 @@ export function startApp() {
 
         targetContext.save();
         targetContext.shadowColor = color;
-        targetContext.shadowBlur = radius * 0.35;
+        targetContext.shadowBlur = radius * 0.65;
         targetContext.shadowOffsetX = 0;
         targetContext.shadowOffsetY = 0;
         targetContext.fillStyle = color;
         targetContext.strokeStyle = "#F8FDFF";
-        targetContext.lineWidth = 1.7;
+        targetContext.lineWidth = 1;
         targetContext.beginPath();
         targetContext.arc(x, y, radius, 0, Math.PI * 2);
         targetContext.fill();
@@ -777,20 +777,22 @@ export function startApp() {
     targetContext.stroke();
 
     const capY = point.y - size - 1;
+    const capWidth = size * 0.58;
+    const capHeight = Math.max(2.5, size * 0.24);
     targetContext.shadowColor = "transparent";
     targetContext.shadowBlur = 0;
-    const capGradient = targetContext.createLinearGradient(0, capY - size * 0.12, 0, capY + size * 0.3);
+    const capGradient = targetContext.createLinearGradient(0, capY - size * 0.12, 0, capY + capHeight);
     capGradient.addColorStop(0, "#ffffff");
     capGradient.addColorStop(0.5, "#d6eaf5");
     capGradient.addColorStop(1, "#7897aa");
     targetContext.fillStyle = capGradient;
-    targetContext.fillRect(point.x - size * 0.24, capY, size * 0.48, Math.max(2, size * 0.2));
+    targetContext.fillRect(point.x - capWidth / 2, capY, capWidth, capHeight);
     targetContext.beginPath();
     targetContext.strokeStyle = "#eaf8ff";
-    targetContext.lineWidth = Math.max(1, size * 0.1);
-    targetContext.arc(point.x, capY - size * 0.16, size * 0.2, Math.PI, 0);
-    targetContext.moveTo(point.x, capY - size * 0.16);
-    targetContext.lineTo(point.x, capY + size * 0.04);
+    targetContext.lineWidth = Math.max(1.2, size * 0.1);
+    targetContext.arc(point.x, capY - size * 0.12, size * 0.28, Math.PI, 0);
+    targetContext.moveTo(point.x, capY - size * 0.12 - size * 0.28);
+    targetContext.lineTo(point.x, capY + capHeight * 0.25);
     targetContext.stroke();
 
     targetContext.beginPath();
