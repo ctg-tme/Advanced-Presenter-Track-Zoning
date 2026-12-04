@@ -79,7 +79,7 @@ export const ZONE_THEMES = {
   winterZone: {
     dot: "#e6475d",
     grid: "rgba(157, 198, 220, 0.58)",
-    line: "#c9f4ff",
+    line: "#40566d",
   },
 };
 
