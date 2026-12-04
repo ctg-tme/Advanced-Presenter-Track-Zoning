@@ -694,6 +694,161 @@ select {
   overflow: hidden;
 }
 
+/* December presentation: a light frame for the main deck, frost on inner panels, and subtle snow. */
+.winter-snowfall {
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: fixed;
+  z-index: 30;
+}
+
+.winter-snowfall[hidden] {
+  display: none;
+}
+
+.winter-snowfall span,
+.winter-modal-snowfall span {
+  color: #f9fdff;
+  font-size: clamp(12px, 1.7vmin, 22px);
+  opacity: 0.42;
+  position: absolute;
+  text-shadow: 0 1px 2px #061529, 0 0 8px #55c8ff;
+}
+
+.winter-snowfall span {
+  top: var(--winter-snow-y, 50%);
+}
+
+.winter-snowfall span:nth-child(1) { left: 4%; --winter-snow-y: 8%; }
+.winter-snowfall span:nth-child(2) { left: 10%; --winter-snow-y: 35%; }
+.winter-snowfall span:nth-child(3) { left: 17%; --winter-snow-y: 62%; }
+.winter-snowfall span:nth-child(4) { left: 24%; --winter-snow-y: 18%; }
+.winter-snowfall span:nth-child(5) { left: 31%; --winter-snow-y: 83%; }
+.winter-snowfall span:nth-child(6) { left: 38%; --winter-snow-y: 48%; }
+.winter-snowfall span:nth-child(7) { left: 45%; --winter-snow-y: 25%; }
+.winter-snowfall span:nth-child(8) { left: 52%; --winter-snow-y: 73%; }
+.winter-snowfall span:nth-child(9) { left: 59%; --winter-snow-y: 12%; }
+.winter-snowfall span:nth-child(10) { left: 66%; --winter-snow-y: 57%; }
+.winter-snowfall span:nth-child(11) { left: 73%; --winter-snow-y: 91%; }
+.winter-snowfall span:nth-child(12) { left: 80%; --winter-snow-y: 39%; }
+.winter-snowfall span:nth-child(13) { left: 87%; --winter-snow-y: 68%; }
+.winter-snowfall span:nth-child(14) { left: 94%; --winter-snow-y: 22%; }
+.winter-snowfall span:nth-child(15) { left: 7%; --winter-snow-y: 77%; }
+.winter-snowfall span:nth-child(16) { left: 36%; --winter-snow-y: 44%; }
+.winter-snowfall span:nth-child(17) { left: 64%; --winter-snow-y: 6%; }
+.winter-snowfall span:nth-child(18) { left: 91%; --winter-snow-y: 52%; }
+
+.winter-theme .control-deck {
+  overflow: visible;
+  position: relative;
+  box-shadow: 0 12px 36px rgba(8, 28, 49, 0.16);
+}
+
+.winter-theme .control-deck::before,
+.winter-theme .modal-content::before {
+  border-radius: inherit;
+  content: "";
+  inset: -8px;
+  pointer-events: none;
+  position: absolute;
+  background:
+    url("assets/winter/winter-light-row.svg") 0 0 / 48px 8px repeat-x,
+    url("assets/winter/winter-light-row.svg") 0 100% / 48px 8px repeat-x,
+    url("assets/winter/winter-light-column.svg") 0 0 / 8px 48px repeat-y,
+    url("assets/winter/winter-light-column.svg") 100% 0 / 8px 48px repeat-y;
+}
+
+.winter-theme .control-deck::before { z-index: 0; }
+
+.winter-theme .control-deck > *,
+.winter-theme .control-deck > *::before,
+.winter-theme .control-deck > *::after {
+  position: relative;
+  z-index: 1;
+}
+
+.winter-theme .app-panel,
+.winter-theme .compatibility-note {
+  box-shadow: inset 0 0 0 1px rgba(190, 229, 248, 0.18), var(--app-shadow);
+}
+
+.winter-theme .modal-content {
+  isolation: isolate;
+}
+
+.winter-theme .modal-content::before {
+  inset: -7px;
+  z-index: 0;
+}
+
+.winter-modal-snowfall {
+  border-radius: inherit;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  position: absolute;
+  z-index: 4;
+}
+
+.winter-modal-snowfall span {
+  font-size: clamp(11px, 1.5vmin, 18px);
+  opacity: 0.3;
+  top: var(--winter-modal-snow-y);
+}
+
+.winter-modal-snowfall span:nth-child(1) { left: 7%; --winter-modal-snow-y: 12%; }
+.winter-modal-snowfall span:nth-child(2) { left: 18%; --winter-modal-snow-y: 63%; }
+.winter-modal-snowfall span:nth-child(3) { left: 29%; --winter-modal-snow-y: 34%; }
+.winter-modal-snowfall span:nth-child(4) { left: 41%; --winter-modal-snow-y: 81%; }
+.winter-modal-snowfall span:nth-child(5) { left: 53%; --winter-modal-snow-y: 19%; }
+.winter-modal-snowfall span:nth-child(6) { left: 64%; --winter-modal-snow-y: 52%; }
+.winter-modal-snowfall span:nth-child(7) { left: 75%; --winter-modal-snow-y: 73%; }
+.winter-modal-snowfall span:nth-child(8) { left: 86%; --winter-modal-snow-y: 27%; }
+.winter-modal-snowfall span:nth-child(9) { left: 94%; --winter-modal-snow-y: 58%; }
+.winter-modal-snowfall span:nth-child(10) { left: 35%; --winter-modal-snow-y: 91%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .winter-snowfall span {
+    animation: winter-snowfall 15s linear infinite;
+  }
+
+  .winter-snowfall span:nth-child(even) { animation-name: winter-snowfall-reverse; }
+  .winter-snowfall span:nth-child(3n) { animation-duration: 11s; }
+  .winter-snowfall span:nth-child(3n + 1) { animation-duration: 14s; }
+  .winter-snowfall span:nth-child(1) { animation-delay: -9s; }
+  .winter-snowfall span:nth-child(2) { animation-delay: -2s; }
+  .winter-snowfall span:nth-child(3) { animation-delay: -13s; }
+  .winter-snowfall span:nth-child(4) { animation-delay: -5s; }
+  .winter-snowfall span:nth-child(5) { animation-delay: -11s; }
+  .winter-snowfall span:nth-child(6) { animation-delay: -3s; }
+  .winter-snowfall span:nth-child(7) { animation-delay: -15s; }
+  .winter-snowfall span:nth-child(8) { animation-delay: -7s; }
+  .winter-snowfall span:nth-child(9) { animation-delay: -1s; }
+  .winter-snowfall span:nth-child(10) { animation-delay: -12s; }
+  .winter-modal-snowfall span { animation: winter-modal-snowfall 10s linear infinite; }
+  .winter-modal-snowfall span:nth-child(even) { animation-name: winter-modal-snowfall-reverse; }
+  .winter-modal-snowfall span:nth-child(3n) { animation-duration: 8s; }
+}
+
+@keyframes winter-snowfall {
+  to { transform: translate3d(28px, 110vh, 0) rotate(360deg); }
+}
+
+@keyframes winter-snowfall-reverse {
+  to { transform: translate3d(-28px, 110vh, 0) rotate(-360deg); }
+}
+
+@keyframes winter-modal-snowfall {
+  from { top: -24px; transform: translateX(0) rotate(0); }
+  to { top: calc(100% + 24px); transform: translateX(18px) rotate(360deg); }
+}
+
+@keyframes winter-modal-snowfall-reverse {
+  from { top: -24px; transform: translateX(0) rotate(0); }
+  to { top: calc(100% + 24px); transform: translateX(-18px) rotate(-360deg); }
+}
+
 .panel-header {
   align-items: center;
   border-bottom: 1px solid var(--app-border-soft);

@@ -49,8 +49,10 @@ import {
   normalizeVisibleHashParams,
   updateCoordinatesHash,
 } from "./url-hash.js";
+import { applyWinterPresentation } from "./winter.js";
 
 export function startApp() {
+  applyWinterPresentation();
   const elements = getDomElements();
   const {
     addShapeButton,

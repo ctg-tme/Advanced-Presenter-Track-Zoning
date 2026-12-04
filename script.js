@@ -1,3 +1,3 @@
-import { startApp } from "./src/app.js?v=20260527-mobile-status-tools";
+import { startApp } from "./src/app.js?v=20261204-winter-theme";
 
 document.addEventListener("DOMContentLoaded", startApp);
