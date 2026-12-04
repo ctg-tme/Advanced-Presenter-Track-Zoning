@@ -361,18 +361,18 @@ export function startApp() {
   }
 
   function drawWinterSnowflakes(targetContext, bounds) {
-    targetContext.globalAlpha = 0.56;
+    targetContext.globalAlpha = 0.52;
     targetContext.fillStyle = "#f7fdff";
-    targetContext.font = '30px "Apple Symbols", "Segoe UI Symbol", sans-serif';
+    targetContext.font = '24px "Apple Symbols", "Segoe UI Symbol", sans-serif';
     targetContext.textAlign = "center";
     targetContext.textBaseline = "middle";
 
-    const spacingX = 136;
-    const spacingY = 118;
+    const spacingX = 76;
+    const spacingY = 72;
     let row = 0;
-    for (let y = bounds.minY + 52; y <= bounds.maxY - 20; y += spacingY) {
+    for (let y = bounds.minY + 32; y <= bounds.maxY - 12; y += spacingY) {
       const offsetX = row % 2 === 0 ? 0 : spacingX / 2;
-      for (let x = bounds.minX + 56 + offsetX; x <= bounds.maxX - 20; x += spacingX) {
+      for (let x = bounds.minX + 36 + offsetX; x <= bounds.maxX - 12; x += spacingX) {
         targetContext.fillText("❄", x, y);
       }
       row += 1;
@@ -691,24 +691,25 @@ export function startApp() {
 
     targetContext.save();
     targetContext.shadowColor = "rgba(0, 0, 0, 0.75)";
-    targetContext.shadowBlur = size * 0.5;
-    targetContext.shadowOffsetX = size * 0.2;
-    targetContext.shadowOffsetY = size * 0.35;
+    targetContext.shadowBlur = size * 0.35;
+    targetContext.shadowOffsetX = size * 0.12;
+    targetContext.shadowOffsetY = size * 0.22;
     const ornamentGradient = targetContext.createRadialGradient(
-      point.x - size * 0.34,
-      point.y - size * 0.42,
+      point.x - size * 0.42,
+      point.y - size * 0.48,
       size * 0.04,
       point.x,
       point.y,
-      size * 1.28
+      size * 1.45
     );
     ornamentGradient.addColorStop(0, "#ffffff");
-    ornamentGradient.addColorStop(0.2, finish.highlight);
-    ornamentGradient.addColorStop(0.62, finish.body);
+    ornamentGradient.addColorStop(0.16, finish.highlight);
+    ornamentGradient.addColorStop(0.5, finish.body);
+    ornamentGradient.addColorStop(0.88, finish.shadow);
     ornamentGradient.addColorStop(1, finish.shadow);
     targetContext.fillStyle = ornamentGradient;
-    targetContext.strokeStyle = "rgba(255, 255, 255, 0.72)";
-    targetContext.lineWidth = Math.max(1.5, size * 0.16);
+    targetContext.strokeStyle = "rgba(239, 249, 255, 0.9)";
+    targetContext.lineWidth = Math.max(1.2, size * 0.11);
     targetContext.beginPath();
 
     if (isStart) {
@@ -717,31 +718,43 @@ export function startApp() {
       targetContext.lineTo(point.x + size, point.y + size);
       targetContext.closePath();
     } else if (isEnd) {
-      targetContext.rect(point.x - size, point.y - size, size * 2, size * 2);
+      const corner = size * 0.18;
+      targetContext.moveTo(point.x - size + corner, point.y - size);
+      targetContext.lineTo(point.x + size - corner, point.y - size);
+      targetContext.quadraticCurveTo(point.x + size, point.y - size, point.x + size, point.y - size + corner);
+      targetContext.lineTo(point.x + size, point.y + size - corner);
+      targetContext.quadraticCurveTo(point.x + size, point.y + size, point.x + size - corner, point.y + size);
+      targetContext.lineTo(point.x - size + corner, point.y + size);
+      targetContext.quadraticCurveTo(point.x - size, point.y + size, point.x - size, point.y + size - corner);
+      targetContext.lineTo(point.x - size, point.y - size + corner);
+      targetContext.quadraticCurveTo(point.x - size, point.y - size, point.x - size + corner, point.y - size);
+      targetContext.closePath();
     } else {
       targetContext.arc(point.x, point.y, size, 0, Math.PI * 2);
     }
     targetContext.fill();
     targetContext.stroke();
 
-    const capY = isStart ? point.y - size - 3 : point.y - size - 2;
+    const capY = point.y - size - 1;
     targetContext.shadowColor = "transparent";
     targetContext.shadowBlur = 0;
-    const capGradient = targetContext.createLinearGradient(0, capY, 0, capY + size * 0.28);
+    const capGradient = targetContext.createLinearGradient(0, capY - size * 0.12, 0, capY + size * 0.3);
     capGradient.addColorStop(0, "#ffffff");
     capGradient.addColorStop(0.5, "#d6eaf5");
     capGradient.addColorStop(1, "#7897aa");
     targetContext.fillStyle = capGradient;
-    targetContext.fillRect(point.x - size * 0.28, capY, size * 0.56, Math.max(2, size * 0.24));
+    targetContext.fillRect(point.x - size * 0.24, capY, size * 0.48, Math.max(2, size * 0.2));
     targetContext.beginPath();
     targetContext.strokeStyle = "#eaf8ff";
-    targetContext.lineWidth = Math.max(1.25, size * 0.14);
-    targetContext.arc(point.x, capY - size * 0.08, size * 0.22, Math.PI, 0);
+    targetContext.lineWidth = Math.max(1, size * 0.1);
+    targetContext.arc(point.x, capY - size * 0.16, size * 0.2, Math.PI, 0);
+    targetContext.moveTo(point.x, capY - size * 0.16);
+    targetContext.lineTo(point.x, capY + size * 0.04);
     targetContext.stroke();
 
     targetContext.beginPath();
     targetContext.fillStyle = "rgba(255, 255, 255, 0.88)";
-    targetContext.arc(point.x - size * 0.3, point.y - size * 0.35, Math.max(1.2, size * 0.16), 0, Math.PI * 2);
+    targetContext.arc(point.x - size * 0.3, point.y - size * 0.35, Math.max(1, size * 0.13), 0, Math.PI * 2);
     targetContext.fill();
     targetContext.restore();
   }
@@ -749,8 +762,8 @@ export function startApp() {
   function drawDotsOnContext(targetContext, points, options = {}) {
     if (document.body.classList.contains("winter-theme")) {
       points.forEach((point, index) => {
-        const baseSize = index === 0 ? 24 : index === points.length - 1 ? 22 : 18;
-        const size = index === 0 && options.hoverStart ? baseSize * 1.8 : baseSize;
+        const baseSize = index === 0 ? 17 : index === points.length - 1 ? 16 : 14;
+        const size = index === 0 && options.hoverStart ? baseSize * 1.6 : baseSize;
         drawOrnamentPoint(targetContext, point, index, points.length, size);
       });
       return;
