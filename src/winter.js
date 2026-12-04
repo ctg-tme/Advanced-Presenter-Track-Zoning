@@ -31,4 +31,6 @@ export function applyWinterPresentation(date = new Date(), search = window.locat
     modalSnowfall.append(...makeSnowflakes(MODAL_FLAKE_COUNT));
     content.append(modalSnowfall);
   });
+
+  return active;
 }

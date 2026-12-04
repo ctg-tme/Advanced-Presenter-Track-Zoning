@@ -68,11 +68,13 @@ and save the camera view.
 
 ### Zone Appearance
 
-- Theme picker with eight presets.
+- Theme picker with nine presets. Winter Zone is selected automatically in
+  December; the standard default is used in other months unless Winter Zone is
+  selected manually.
 - Line width selector.
 - Dim Image toggle, enabled by default, to make the drawn zone easier to see.
-- Themes affect only the zone line and point colors. They do not alter the
-  uploaded image or grid.
+- Themes affect the zone line, grid, and point markers. They do not alter the
+  uploaded image.
 
 Theme options:
 
@@ -84,6 +86,11 @@ Theme options:
 - Protanopia
 - Tritanopia
 - Monochrome
+- Winter Zone
+
+Winter Zone uses ornament-styled point markers and icy grid and line colors.
+Its seasonal presentation is active automatically in December and can be
+previewed at other times with `?winter=true`.
 
 ### Placement
 

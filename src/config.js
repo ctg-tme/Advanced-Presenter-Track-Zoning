@@ -76,6 +76,11 @@ export const ZONE_THEMES = {
     grid: "rgb(148, 163, 184)",
     line: "#111827",
   },
+  winterZone: {
+    dot: "#e6475d",
+    grid: "rgba(157, 198, 220, 0.58)",
+    line: "#c9f4ff",
+  },
 };
 
 export const DEFAULT_ZONE_THEME = "poppyBreeze";

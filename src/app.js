@@ -12,7 +12,7 @@ import {
   STORED_THEME_KEY,
   TRIANGLE_SIZE,
   ZONE_THEMES,
-} from "./config.js?v=20260526-xy-status-placement-2";
+} from "./config.js?v=20261204-winter-ornaments";
 import {
   formatCoordinates,
   parseCoordinateEntry,
@@ -52,7 +52,7 @@ import {
 import { applyWinterPresentation } from "./winter.js";
 
 export function startApp() {
-  applyWinterPresentation();
+  const winterActive = applyWinterPresentation();
   const elements = getDomElements();
   const {
     addShapeButton,
@@ -110,7 +110,7 @@ export function startApp() {
 
   let dots = [];
   let image = new Image();
-  let currentZoneThemeName = DEFAULT_ZONE_THEME;
+  let currentZoneThemeName = winterActive ? "winterZone" : DEFAULT_ZONE_THEME;
   let currentZoneTheme = ZONE_THEMES[currentZoneThemeName];
   let lineColor = currentZoneTheme.line;
   let previewLineColor = lineColor;
@@ -340,20 +340,43 @@ export function startApp() {
     ctx.save();
     createZonePath(points);
     ctx.clip();
-    ctx.globalAlpha = 0.28;
-    ctx.strokeStyle = lineColor;
-    ctx.lineWidth = Math.max(1.5, lineThickness * 0.45);
-    ctx.setLineDash([10, 12]);
+    if (document.body.classList.contains("winter-theme")) {
+      drawWinterSnowflakes(ctx, bounds);
+    } else {
+      ctx.globalAlpha = 0.28;
+      ctx.strokeStyle = lineColor;
+      ctx.lineWidth = Math.max(1.5, lineThickness * 0.45);
+      ctx.setLineDash([10, 12]);
 
-    for (let x = startX - (endY - startY); x < endX + (endY - startY); x += hatchSpacing) {
-      ctx.beginPath();
-      ctx.moveTo(x, endY);
-      ctx.lineTo(x + (endY - startY), startY);
-      ctx.stroke();
+      for (let x = startX - (endY - startY); x < endX + (endY - startY); x += hatchSpacing) {
+        ctx.beginPath();
+        ctx.moveTo(x, endY);
+        ctx.lineTo(x + (endY - startY), startY);
+        ctx.stroke();
+      }
     }
 
     ctx.restore();
     ctx.setLineDash([]);
+  }
+
+  function drawWinterSnowflakes(targetContext, bounds) {
+    targetContext.globalAlpha = 0.56;
+    targetContext.fillStyle = "#f7fdff";
+    targetContext.font = '30px "Apple Symbols", "Segoe UI Symbol", sans-serif';
+    targetContext.textAlign = "center";
+    targetContext.textBaseline = "middle";
+
+    const spacingX = 136;
+    const spacingY = 118;
+    let row = 0;
+    for (let y = bounds.minY + 52; y <= bounds.maxY - 20; y += spacingY) {
+      const offsetX = row % 2 === 0 ? 0 : spacingX / 2;
+      for (let x = bounds.minX + 56 + offsetX; x <= bounds.maxX - 20; x += spacingX) {
+        targetContext.fillText("❄", x, y);
+      }
+      row += 1;
+    }
   }
 
   function clearShadow() {
@@ -588,16 +611,20 @@ export function startApp() {
     targetContext.save();
     createZonePathOnContext(targetContext, points);
     targetContext.clip();
-    targetContext.globalAlpha = 0.28;
-    targetContext.strokeStyle = lineColor;
-    targetContext.lineWidth = Math.max(1.5, lineThickness * 0.45);
-    targetContext.setLineDash([10, 12]);
+    if (document.body.classList.contains("winter-theme")) {
+      drawWinterSnowflakes(targetContext, bounds);
+    } else {
+      targetContext.globalAlpha = 0.28;
+      targetContext.strokeStyle = lineColor;
+      targetContext.lineWidth = Math.max(1.5, lineThickness * 0.45);
+      targetContext.setLineDash([10, 12]);
 
-    for (let x = startX - (endY - startY); x < endX + (endY - startY); x += hatchSpacing) {
-      targetContext.beginPath();
-      targetContext.moveTo(x, endY);
-      targetContext.lineTo(x + (endY - startY), startY);
-      targetContext.stroke();
+      for (let x = startX - (endY - startY); x < endX + (endY - startY); x += hatchSpacing) {
+        targetContext.beginPath();
+        targetContext.moveTo(x, endY);
+        targetContext.lineTo(x + (endY - startY), startY);
+        targetContext.stroke();
+      }
     }
 
     targetContext.restore();
@@ -651,7 +678,84 @@ export function startApp() {
     });
   }
 
-  function drawDotsOnContext(targetContext, points) {
+  function drawOrnamentPoint(targetContext, point, index, pointCount, size) {
+    const ornamentFinishes = [
+      { highlight: "#ffb0b8", body: "#e6475d", shadow: "#781326" },
+      { highlight: "#a8ffd4", body: "#37c97c", shadow: "#075537" },
+      { highlight: "#b9e5ff", body: "#3da8ff", shadow: "#123d70" },
+      { highlight: "#fff3ad", body: "#ffd44f", shadow: "#80520b" },
+    ];
+    const finish = ornamentFinishes[index % ornamentFinishes.length];
+    const isStart = index === 0;
+    const isEnd = index === pointCount - 1;
+
+    targetContext.save();
+    targetContext.shadowColor = "rgba(0, 0, 0, 0.75)";
+    targetContext.shadowBlur = size * 0.5;
+    targetContext.shadowOffsetX = size * 0.2;
+    targetContext.shadowOffsetY = size * 0.35;
+    const ornamentGradient = targetContext.createRadialGradient(
+      point.x - size * 0.34,
+      point.y - size * 0.42,
+      size * 0.04,
+      point.x,
+      point.y,
+      size * 1.28
+    );
+    ornamentGradient.addColorStop(0, "#ffffff");
+    ornamentGradient.addColorStop(0.2, finish.highlight);
+    ornamentGradient.addColorStop(0.62, finish.body);
+    ornamentGradient.addColorStop(1, finish.shadow);
+    targetContext.fillStyle = ornamentGradient;
+    targetContext.strokeStyle = "rgba(255, 255, 255, 0.72)";
+    targetContext.lineWidth = Math.max(1.5, size * 0.16);
+    targetContext.beginPath();
+
+    if (isStart) {
+      targetContext.moveTo(point.x, point.y - size);
+      targetContext.lineTo(point.x - size, point.y + size);
+      targetContext.lineTo(point.x + size, point.y + size);
+      targetContext.closePath();
+    } else if (isEnd) {
+      targetContext.rect(point.x - size, point.y - size, size * 2, size * 2);
+    } else {
+      targetContext.arc(point.x, point.y, size, 0, Math.PI * 2);
+    }
+    targetContext.fill();
+    targetContext.stroke();
+
+    const capY = isStart ? point.y - size - 3 : point.y - size - 2;
+    targetContext.shadowColor = "transparent";
+    targetContext.shadowBlur = 0;
+    const capGradient = targetContext.createLinearGradient(0, capY, 0, capY + size * 0.28);
+    capGradient.addColorStop(0, "#ffffff");
+    capGradient.addColorStop(0.5, "#d6eaf5");
+    capGradient.addColorStop(1, "#7897aa");
+    targetContext.fillStyle = capGradient;
+    targetContext.fillRect(point.x - size * 0.28, capY, size * 0.56, Math.max(2, size * 0.24));
+    targetContext.beginPath();
+    targetContext.strokeStyle = "#eaf8ff";
+    targetContext.lineWidth = Math.max(1.25, size * 0.14);
+    targetContext.arc(point.x, capY - size * 0.08, size * 0.22, Math.PI, 0);
+    targetContext.stroke();
+
+    targetContext.beginPath();
+    targetContext.fillStyle = "rgba(255, 255, 255, 0.88)";
+    targetContext.arc(point.x - size * 0.3, point.y - size * 0.35, Math.max(1.2, size * 0.16), 0, Math.PI * 2);
+    targetContext.fill();
+    targetContext.restore();
+  }
+
+  function drawDotsOnContext(targetContext, points, options = {}) {
+    if (document.body.classList.contains("winter-theme")) {
+      points.forEach((point, index) => {
+        const baseSize = index === 0 ? 24 : index === points.length - 1 ? 22 : 18;
+        const size = index === 0 && options.hoverStart ? baseSize * 1.8 : baseSize;
+        drawOrnamentPoint(targetContext, point, index, points.length, size);
+      });
+      return;
+    }
+
     points.forEach((point, index) => {
       targetContext.beginPath();
       targetContext.shadowColor = "rgba(0, 0, 0, 1)";
@@ -741,31 +845,7 @@ export function startApp() {
       }
     });
 
-    dots.forEach((dot, index) => {
-      ctx.beginPath();
-      setShadow();
-      ctx.fillStyle = dotColor;
-      if (index === 0) {
-        const size = hoverStart ? TRIANGLE_SIZE * 2 : TRIANGLE_SIZE;
-        ctx.moveTo(dot.x, dot.y - size);
-        ctx.lineTo(dot.x - size, dot.y + size);
-        ctx.lineTo(dot.x + size, dot.y + size);
-        ctx.closePath();
-        ctx.fill();
-      } else if (index === dots.length - 1) {
-        ctx.fillRect(
-          dot.x - SQUARE_SIZE,
-          dot.y - SQUARE_SIZE,
-          SQUARE_SIZE * 2,
-          SQUARE_SIZE * 2
-        );
-      } else {
-        ctx.arc(dot.x, dot.y, DOT_RADIUS, 0, Math.PI * 2);
-        ctx.closePath();
-        ctx.fill();
-      }
-      clearShadow();
-    });
+    drawDotsOnContext(ctx, dots, { hoverStart });
 
     drawCoordinateLabels();
     drawShapePreview(options.shapePreviewPoints);
