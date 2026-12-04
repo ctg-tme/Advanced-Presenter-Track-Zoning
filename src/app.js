@@ -721,10 +721,10 @@ export function startApp() {
 
   function drawOrnamentPoint(targetContext, point, index, pointCount, size) {
     const ornamentFinishes = [
-      { highlight: "#ffb0b8", body: "#e6475d", shadow: "#781326" },
-      { highlight: "#a8ffd4", body: "#37c97c", shadow: "#075537" },
-      { highlight: "#b9e5ff", body: "#3da8ff", shadow: "#123d70" },
-      { highlight: "#fff3ad", body: "#ffd44f", shadow: "#80520b" },
+      { highlight: "#f4d7ff", body: "#a55dcc", shadow: "#42205d" },
+      { highlight: "#ffe1f4", body: "#c76bae", shadow: "#54294d" },
+      { highlight: "#e7dbff", body: "#7951b5", shadow: "#30244f" },
+      { highlight: "#ffe4ff", body: "#b65fcc", shadow: "#482355" },
     ];
     const finish = ornamentFinishes[index % ornamentFinishes.length];
     const isStart = index === 0;
