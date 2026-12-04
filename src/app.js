@@ -228,7 +228,6 @@ export function startApp() {
 
   function applyZoneTheme(themeName, options = {}) {
     currentZoneThemeName = ZONE_THEMES[themeName] ? themeName : DEFAULT_ZONE_THEME;
-    document.body.classList.toggle("winter-zone-theme", currentZoneThemeName === "winterZone");
     currentZoneTheme = ZONE_THEMES[currentZoneThemeName];
     lineColor = currentZoneTheme.line;
     previewLineColor = lineColor;

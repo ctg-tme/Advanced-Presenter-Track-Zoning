@@ -776,11 +776,6 @@ select {
   box-shadow: inset 0 0 0 1px rgba(190, 229, 248, 0.18), var(--app-shadow);
 }
 
-.winter-theme:not(.winter-zone-theme) .editor-panel {
-  position: relative;
-  z-index: 31;
-}
-
 .winter-theme .modal-content {
   isolation: isolate;
   background-image: linear-gradient(180deg, rgba(174, 229, 249, 0.08), transparent 5.5rem);
