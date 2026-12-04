@@ -228,6 +228,7 @@ export function startApp() {
 
   function applyZoneTheme(themeName, options = {}) {
     currentZoneThemeName = ZONE_THEMES[themeName] ? themeName : DEFAULT_ZONE_THEME;
+    document.body.classList.toggle("winter-zone-theme", currentZoneThemeName === "winterZone");
     currentZoneTheme = ZONE_THEMES[currentZoneThemeName];
     lineColor = currentZoneTheme.line;
     previewLineColor = lineColor;
@@ -340,7 +341,7 @@ export function startApp() {
     ctx.save();
     createZonePath(points);
     ctx.clip();
-    if (document.body.classList.contains("winter-theme")) {
+    if (currentZoneThemeName === "winterZone") {
       drawWinterSnowflakes(ctx, bounds);
     } else {
       ctx.globalAlpha = 0.28;
@@ -611,7 +612,7 @@ export function startApp() {
     targetContext.save();
     createZonePathOnContext(targetContext, points);
     targetContext.clip();
-    if (document.body.classList.contains("winter-theme")) {
+    if (currentZoneThemeName === "winterZone") {
       drawWinterSnowflakes(targetContext, bounds);
     } else {
       targetContext.globalAlpha = 0.28;
@@ -760,7 +761,7 @@ export function startApp() {
   }
 
   function drawDotsOnContext(targetContext, points, options = {}) {
-    if (document.body.classList.contains("winter-theme")) {
+    if (currentZoneThemeName === "winterZone") {
       points.forEach((point, index) => {
         const baseSize = index === 0 ? 17 : index === points.length - 1 ? 16 : 14;
         const size = index === 0 && options.hoverStart ? baseSize * 1.6 : baseSize;

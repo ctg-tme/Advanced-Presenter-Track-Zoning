@@ -759,7 +759,10 @@ select {
     url("assets/winter/winter-light-column.svg") 100% 0 / 8px 48px repeat-y;
 }
 
-.winter-theme .control-deck::before { z-index: 0; }
+.winter-theme .control-deck::before {
+  inset: 0;
+  z-index: 0;
+}
 
 .winter-theme .control-deck > *,
 .winter-theme .control-deck > *::before,
@@ -771,6 +774,11 @@ select {
 .winter-theme .app-panel,
 .winter-theme .compatibility-note {
   box-shadow: inset 0 0 0 1px rgba(190, 229, 248, 0.18), var(--app-shadow);
+}
+
+.winter-theme:not(.winter-zone-theme) .editor-panel {
+  position: relative;
+  z-index: 31;
 }
 
 .winter-theme .modal-content {
