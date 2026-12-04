@@ -52,6 +52,12 @@ import {
 import { applyWinterPresentation } from "./winter.js";
 
 export function startApp() {
+  try {
+    localStorage.removeItem("aptzb-device-capture-target");
+  } catch (error) {
+    // Removing the retired capture target is optional if browser storage is unavailable.
+  }
+
   const winterActive = applyWinterPresentation();
   const elements = getDomElements();
   const {

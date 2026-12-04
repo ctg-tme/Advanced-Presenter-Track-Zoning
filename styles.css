@@ -207,6 +207,79 @@ a:hover {
   display: none;
 }
 
+.orientation-panel-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border-soft);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+  color: var(--app-muted);
+  max-width: 21rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.orientation-panel-icon {
+  color: var(--app-accent-text);
+  display: block;
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 0.75rem;
+}
+
+.orientation-panel-card p {
+  margin: 0;
+}
+
+.orientation-panel-card .orientation-panel-title {
+  color: var(--app-text);
+  font-size: 1.125rem;
+  font-weight: var(--mds-font-weight-bold, 700);
+  margin-bottom: 0.4rem;
+}
+
+.orientation-panel-card .orientation-panel-instruction {
+  border-top: 1px solid var(--app-border-soft);
+  color: var(--app-accent-text);
+  font-weight: var(--mds-font-weight-bold, 700);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+
+.orientation-panel-phone-icon,
+.orientation-panel-window-icon,
+.orientation-panel-phone-instruction,
+.orientation-panel-window-instruction {
+  display: none;
+}
+
+@media screen and (max-width: 680px) and (orientation: portrait) and (pointer: coarse) and (hover: none),
+  screen and (max-width: 680px) and (pointer: fine) {
+  .orientation-panel {
+    align-items: center;
+    background: var(--app-bg);
+    display: grid;
+    inset: 42px 0 0;
+    justify-items: center;
+    padding: 1.25rem;
+    position: fixed;
+    z-index: 100;
+  }
+}
+
+@media screen and (max-width: 680px) and (orientation: portrait) and (pointer: coarse) and (hover: none) {
+  .orientation-panel-phone-icon,
+  .orientation-panel-phone-instruction {
+    display: block;
+  }
+}
+
+@media screen and (max-width: 680px) and (pointer: fine) {
+  .orientation-panel-window-icon,
+  .orientation-panel-window-instruction {
+    display: block;
+  }
+}
+
 .compatibility-note p {
   margin: 0;
 }
